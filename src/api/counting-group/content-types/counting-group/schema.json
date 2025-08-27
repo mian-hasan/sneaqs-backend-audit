@@ -1,0 +1,67 @@
+{
+  "kind": "collectionType",
+  "collectionName": "counting_groups",
+  "info": {
+    "singularName": "counting-group",
+    "pluralName": "counting-groups",
+    "displayName": "Counting Group",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "countings": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::counting.counting",
+      "mappedBy": "counting_group"
+    },
+    "warehouse_destination": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::warehouse-destination.warehouse-destination",
+      "inversedBy": "counting_groups"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "in-progress",
+        "completed"
+      ]
+    },
+    "purchase_order": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::purchase-order.purchase-order",
+      "inversedBy": "counting_group"
+    },
+    "order": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::order.order",
+      "inversedBy": "counting_group"
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "few",
+        "whole",
+        "productType"
+      ]
+    },
+    "adjustedStock": {
+      "type": "string"
+    },
+    "productTypes": {
+      "type": "json"
+    },
+    "users_permissions_user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "counting_groups"
+    }
+  }
+}

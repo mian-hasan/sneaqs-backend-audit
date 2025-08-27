@@ -1,0 +1,42 @@
+{
+  "kind": "collectionType",
+  "collectionName": "refunds",
+  "info": {
+    "singularName": "refund",
+    "pluralName": "refunds",
+    "displayName": "Refunds",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "refundId": {
+      "type": "string",
+      "required": false,
+      "unique": true
+    },
+    "createdAtShopify": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "returnQuantity": {
+      "type": "integer"
+    },
+    "order": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::order.order",
+      "inversedBy": "refunds"
+    },
+    "refund_line_items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::refund-line-item.refund-line-item",
+      "mappedBy": "refund"
+    }
+  }
+}

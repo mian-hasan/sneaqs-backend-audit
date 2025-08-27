@@ -1,0 +1,49 @@
+{
+  "kind": "collectionType",
+  "collectionName": "agreements",
+  "info": {
+    "singularName": "agreement",
+    "pluralName": "agreements",
+    "displayName": "Agreements",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "actionType": {
+      "type": "string"
+    },
+    "totalPrice": {
+      "type": "decimal"
+    },
+    "discountPrice": {
+      "type": "decimal"
+    },
+    "happenedAt": {
+      "type": "string"
+    },
+    "saleId": {
+      "type": "string"
+    },
+    "line_item": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::line-item.line-item",
+      "inversedBy": "agreements"
+    },
+    "lineType": {
+      "type": "string"
+    },
+    "orderNumber": {
+      "type": "string"
+    },
+    "quantity": {
+      "type": "integer"
+    },
+    "source": {
+      "type": "string"
+    }
+  }
+}

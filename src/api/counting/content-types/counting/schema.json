@@ -1,0 +1,37 @@
+{
+  "kind": "collectionType",
+  "collectionName": "countings",
+  "info": {
+    "singularName": "counting",
+    "pluralName": "countings",
+    "displayName": "Counting",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "variant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::variant.variant",
+      "inversedBy": "countings"
+    },
+    "scannedProducts": {
+      "type": "biginteger"
+    },
+    "existingStock": {
+      "type": "biginteger"
+    },
+    "counting_group": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::counting-group.counting-group",
+      "inversedBy": "countings"
+    },
+    "barcode": {
+      "type": "string"
+    }
+  }
+}

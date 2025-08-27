@@ -1,0 +1,24 @@
+{
+  "kind": "collectionType",
+  "collectionName": "orders_logs",
+  "info": {
+    "singularName": "order-logs",
+    "pluralName": "orders-logs",
+    "displayName": "Order Logs"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "reason": {
+      "type": "string"
+    },
+    "payload": {
+      "type": "json"
+    },
+    "happenedAt": {
+      "type": "datetime"
+    }
+  }
+}

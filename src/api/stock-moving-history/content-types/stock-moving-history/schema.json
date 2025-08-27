@@ -1,0 +1,36 @@
+{
+  "kind": "collectionType",
+  "collectionName": "stock_moving_histories",
+  "info": {
+    "singularName": "stock-moving-history",
+    "pluralName": "stock-moving-histories",
+    "displayName": "Stock Moving History"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "purchase_orders_item": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::purchase-orders-item.purchase-orders-item",
+      "inversedBy": "stock_moving_histories"
+    },
+    "userRemarks": {
+      "type": "string"
+    },
+    "to_warehouse": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::warehouse-destination.warehouse-destination",
+      "inversedBy": "to_stock_moving_histories"
+    },
+    "from_warehouse": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::warehouse-destination.warehouse-destination",
+      "inversedBy": "from_stock_moving_histories"
+    }
+  }
+}

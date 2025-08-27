@@ -1,0 +1,18 @@
+{
+  "kind": "singleType",
+  "collectionName": "upload_files",
+  "info": {
+    "singularName": "upload-file",
+    "pluralName": "upload-files",
+    "displayName": "upload-file"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "fileJson": {
+      "type": "json"
+    }
+  }
+}

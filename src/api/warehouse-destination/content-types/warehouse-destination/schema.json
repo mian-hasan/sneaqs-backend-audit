@@ -1,0 +1,52 @@
+{
+  "kind": "collectionType",
+  "collectionName": "warehouse_destinations",
+  "info": {
+    "singularName": "warehouse-destination",
+    "pluralName": "warehouse-destinations",
+    "displayName": "Warehouse Destination",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "purchase_orders": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::purchase-order.purchase-order",
+      "mappedBy": "warehouse_destination"
+    },
+    "purchase_orders_items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::purchase-orders-item.purchase-orders-item",
+      "mappedBy": "warehouse_destination"
+    },
+    "counting_groups": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::counting-group.counting-group",
+      "mappedBy": "warehouse_destination"
+    },
+    "to_stock_moving_histories": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::stock-moving-history.stock-moving-history",
+      "mappedBy": "to_warehouse"
+    },
+    "from_stock_moving_histories": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::stock-moving-history.stock-moving-history",
+      "mappedBy": "from_warehouse"
+    },
+    "shopify_warehouse_id": {
+      "type": "string"
+    }
+  }
+}

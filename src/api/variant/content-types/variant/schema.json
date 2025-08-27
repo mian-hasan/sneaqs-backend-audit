@@ -1,0 +1,93 @@
+{
+  "kind": "collectionType",
+  "collectionName": "variants",
+  "info": {
+    "singularName": "variant",
+    "pluralName": "variants",
+    "displayName": "Variant",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "sku": {
+      "type": "string",
+      "unique": false,
+      "required": true
+    },
+    "price": {
+      "type": "decimal"
+    },
+    "barcode": {
+      "type": "string",
+      "required": false,
+      "unique": false
+    },
+    "purchase_orders_items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::purchase-orders-item.purchase-orders-item",
+      "mappedBy": "variant"
+    },
+    "type": {
+      "type": "string"
+    },
+    "product": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product.product",
+      "inversedBy": "variants"
+    },
+    "size": {
+      "type": "string"
+    },
+    "cron_job_logs": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::cron-job-log.cron-job-log",
+      "mappedBy": "variant"
+    },
+    "countings": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::counting.counting",
+      "mappedBy": "variant"
+    },
+    "shopify_variant_id": {
+      "type": "string",
+      "unique": true
+    },
+    "inventoryItemId": {
+      "type": "string"
+    },
+    "line_items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::line-item.line-item",
+      "mappedBy": "variant"
+    },
+    "shopify_product_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "image_url": {
+      "type": "string"
+    },
+    "variant_sync_queues": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::variant-sync-queue.variant-sync-queue",
+      "mappedBy": "variant"
+    },
+    "un_synced_stocks": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::un-synced-stock.un-synced-stock",
+      "mappedBy": "variant"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "collectionType",
+  "collectionName": "webhook_configurations",
+  "info": {
+    "singularName": "webhook-configuration",
+    "pluralName": "webhook-configurations",
+    "displayName": "Webhook Configuration"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "webhook": {
+      "type": "string"
+    },
+    "disabled": {
+      "type": "boolean"
+    }
+  }
+}

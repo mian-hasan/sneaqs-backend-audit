@@ -1,0 +1,25 @@
+{
+  "kind": "singleType",
+  "collectionName": "un_synced_stock_configurations",
+  "info": {
+    "singularName": "un-synced-stock-configuration",
+    "pluralName": "un-synced-stock-configurations",
+    "displayName": "Un Synced Stock Configuration",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "checkingStockSync": {
+      "type": "boolean"
+    },
+    "startedAt": {
+      "type": "datetime"
+    },
+    "completedAt": {
+      "type": "datetime"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "kind": "collectionType",
+  "collectionName": "shops",
+  "info": {
+    "singularName": "shop",
+    "pluralName": "shops",
+    "displayName": "Shop",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "apiKey": {
+      "type": "string",
+      "unique": true
+    },
+    "shop_name": {
+      "type": "string"
+    },
+    "storeUrl": {
+      "type": "string",
+      "unique": true
+    },
+    "customers": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::customer.customer",
+      "mappedBy": "shop"
+    },
+    "line_items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::line-item.line-item",
+      "mappedBy": "shop"
+    },
+    "orders": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::order.order",
+      "mappedBy": "shop"
+    },
+    "order_id": {
+      "type": "biginteger"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "un_synced_stocks",
+  "info": {
+    "singularName": "un-synced-stock",
+    "pluralName": "un-synced-stocks",
+    "displayName": "Un Synced Stock"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "variant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::variant.variant",
+      "inversedBy": "un_synced_stocks"
+    },
+    "stockAtAse": {
+      "type": "string"
+    },
+    "stockAtShopify": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "inventoryItemId": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "kind": "collectionType",
+  "collectionName": "webhook_logs",
+  "info": {
+    "singularName": "webhook-log",
+    "pluralName": "webhook-logs",
+    "displayName": "Webhook Logs",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "source": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "text",
+      "maxLength": 1000000
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "kind": "collectionType",
+  "collectionName": "stock_adjustment_logs",
+  "info": {
+    "singularName": "stock-adjustment-log",
+    "pluralName": "stock-adjustment-logs",
+    "displayName": "Stock Adjustment Logs",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "purchase_orders_item_id": {
+      "type": "string"
+    },
+    "variant_id": {
+      "type": "string"
+    },
+    "product_id": {
+      "type": "string"
+    },
+    "payload": {
+      "type": "json"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "happenedAt": {
+      "type": "datetime"
+    },
+    "response": {
+      "type": "json"
+    },
+    "error": {
+      "type": "text"
+    }
+  }
+}

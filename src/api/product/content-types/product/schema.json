@@ -1,0 +1,56 @@
+{
+  "kind": "collectionType",
+  "collectionName": "products",
+  "info": {
+    "singularName": "product",
+    "pluralName": "products",
+    "displayName": "Product",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "make": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "brand": {
+      "type": "string"
+    },
+    "gender": {
+      "type": "string"
+    },
+    "color": {
+      "type": "string"
+    },
+    "image_url": {
+      "type": "string"
+    },
+    "variants": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::variant.variant",
+      "mappedBy": "product"
+    },
+    "sku": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "shopify_product_id": {
+      "type": "string",
+      "unique": true
+    },
+    "productType": {
+      "type": "string"
+    }
+  }
+}

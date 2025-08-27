@@ -1,0 +1,104 @@
+{
+  "kind": "collectionType",
+  "collectionName": "purchase_orders",
+  "info": {
+    "singularName": "purchase-order",
+    "pluralName": "purchase-orders",
+    "displayName": "Purchase Orders",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "purchase_orders_items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::purchase-orders-item.purchase-orders-item",
+      "mappedBy": "purchase_order"
+    },
+    "reference": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "shipment_date": {
+      "type": "date"
+    },
+    "shipping_carrier": {
+      "type": "string"
+    },
+    "currency": {
+      "type": "string",
+      "required": true
+    },
+    "supplier": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::supplier.supplier"
+    },
+    "warehouse_destination": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::warehouse-destination.warehouse-destination",
+      "inversedBy": "purchase_orders"
+    },
+    "tracking_number": {
+      "type": "string"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "draft",
+        "created",
+        "received"
+      ],
+      "required": false
+    },
+    "counting_group": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::counting-group.counting-group",
+      "mappedBy": "purchase_order"
+    },
+    "isEditing": {
+      "type": "boolean"
+    },
+    "users_permissions_user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "purchase_orders"
+    },
+    "shipping_cost": {
+      "type": "decimal"
+    },
+    "createdFrom": {
+      "type": "string"
+    },
+    "receivedAt": {
+      "type": "string"
+    },
+    "createdStatusSetAt": {
+      "type": "string"
+    },
+    "isLocked": {
+      "type": "boolean",
+      "default": false
+    },
+    "socketId": {
+      "type": "string"
+    },
+    "notifications": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::notification.notification",
+      "mappedBy": "purchase_order"
+    },
+    "receivedBy": {
+      "type": "string"
+    }
+  }
+}

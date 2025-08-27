@@ -1,0 +1,100 @@
+{
+  "kind": "collectionType",
+  "collectionName": "orders",
+  "info": {
+    "singularName": "order",
+    "pluralName": "orders",
+    "displayName": "Order",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "shopify_order_id": {
+      "type": "string",
+      "unique": true
+    },
+    "shopify_order_number": {
+      "type": "string",
+      "unique": true
+    },
+    "financial_status": {
+      "type": "string"
+    },
+    "fulfilment_status": {
+      "type": "string"
+    },
+    "total_price": {
+      "type": "string"
+    },
+    "customer": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::customer.customer",
+      "inversedBy": "order"
+    },
+    "line_items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::line-item.line-item",
+      "mappedBy": "order"
+    },
+    "createdAtShopify": {
+      "type": "string"
+    },
+    "purchase_orders_items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::purchase-orders-item.purchase-orders-item",
+      "mappedBy": "order"
+    },
+    "type": {
+      "type": "string"
+    },
+    "shop": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::shop.shop",
+      "inversedBy": "orders"
+    },
+    "location_id": {
+      "type": "string"
+    },
+    "location_name": {
+      "type": "string"
+    },
+    "counting_group": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::counting-group.counting-group",
+      "mappedBy": "order"
+    },
+    "returnStatus": {
+      "type": "string"
+    },
+    "discountPrice": {
+      "type": "decimal"
+    },
+    "refunds": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::refund.refund",
+      "mappedBy": "order"
+    },
+    "pos_location": {
+      "type": "string"
+    },
+    "createdAtShopifyWithTime": {
+      "type": "string"
+    },
+    "sourceName": {
+      "type": "string"
+    },
+    "cancelled": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

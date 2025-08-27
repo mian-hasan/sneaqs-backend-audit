@@ -1,0 +1,25 @@
+{
+  "kind": "collectionType",
+  "collectionName": "presets_groups",
+  "info": {
+    "singularName": "presets-group",
+    "pluralName": "presets-groups",
+    "displayName": "Presets Group",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "presets": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::preset.preset",
+      "mappedBy": "presets_group"
+    }
+  }
+}

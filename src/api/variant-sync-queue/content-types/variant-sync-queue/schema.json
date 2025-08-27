@@ -1,0 +1,37 @@
+{
+  "kind": "collectionType",
+  "collectionName": "variant_sync_queues",
+  "info": {
+    "singularName": "variant-sync-queue",
+    "pluralName": "variant-sync-queues",
+    "displayName": "Variant Sync Queue",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "variant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::variant.variant",
+      "inversedBy": "variant_sync_queues"
+    },
+    "source": {
+      "type": "string",
+      "required": true
+    },
+    "task": {
+      "type": "string",
+      "required": true
+    },
+    "status": {
+      "type": "boolean",
+      "default": false
+    },
+    "statusUpdatedAt": {
+      "type": "string"
+    }
+  }
+}

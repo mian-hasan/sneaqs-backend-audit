@@ -1,0 +1,37 @@
+{
+  "kind": "collectionType",
+  "collectionName": "failed_products",
+  "info": {
+    "singularName": "failed-product",
+    "pluralName": "failed-products",
+    "displayName": "Failed Products",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "productId": {
+      "type": "string"
+    },
+    "variantId": {
+      "type": "string"
+    },
+    "sku": {
+      "type": "string"
+    },
+    "size": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "text"
+    }
+  }
+}
